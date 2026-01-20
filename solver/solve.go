@@ -2,8 +2,8 @@ package solver
 
 import (
 	"fmt"
-	"time"
 	"math"
+	"time"
 )
 
 func E(x float64) float64 {
@@ -26,10 +26,10 @@ func createStiffnessMatrix(x Vector) Matrix {
 	for i := 0; i < numNodes; i++ {
 		for j := 0; j < numNodes; j++ {
 			if math.Abs(float64(i-j)) > 1 {
-				continue
+				continue // Poza sąsiednimi węzłami, wartość jest 0
 			}
 
-			startIdx := max(max(i, j)-1, 0)
+			startIdx := max(max(i, j)-1, 0) // Ograniczmy indeksy do zakresu tablicy
 			endIdx := min(min(i, j)+1, n)
 
 			xStart := x[startIdx]
